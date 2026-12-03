@@ -1,0 +1,327 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Clinic Video Handout</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single readable column, like a well-written README; prompts sit in dark copyable blocks */
+:root {
+  --bg: #f3f7f8;
+  --surface: #ffffff;
+  --ink: #102536;
+  --muted: #4d6271;
+  --line: #d5e0e4;
+  --accent: #0b7f80;
+  --accent-soft: #e0f3f2;
+  --code-bg: #102536;
+  --code-ink: #e4f1f4;
+  --placeholder: #ffd27a;
+  --warn-bg: #fff4e0;
+  --warn-line: #e9c27a;
+  --warn-ink: #5a3b00;
+  --font-display: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a151f; --surface: #10202e; --ink: #e6eff3; --muted: #9db2be; --line: #213648;
+    --accent: #4bdedd; --accent-soft: #12333a; --code-bg: #060f17; --code-ink: #e4f1f4;
+    --placeholder: #ffd27a; --warn-bg: #2a2110; --warn-line: #6b5520; --warn-ink: #f3dca8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a151f; --surface: #10202e; --ink: #e6eff3; --muted: #9db2be; --line: #213648;
+  --accent: #4bdedd; --accent-soft: #12333a; --code-bg: #060f17; --code-ink: #e4f1f4;
+  --placeholder: #ffd27a; --warn-bg: #2a2110; --warn-line: #6b5520; --warn-ink: #f3dca8;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 48px 72px;
+  display: grid;
+  gap: 40px;
+}
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5.5vw, 2.7rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+h2 { font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+p, ul, ol { margin: 0; }
+b, strong { font-weight: 600; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+section, header { display: grid; gap: 14px; min-width: 0; }
+/* The clinicAIOS lockup from the design system: navy on light grounds, teal on dark */
+.logo { display: block; height: 56px; width: auto; max-width: 100%; margin-bottom: 6px; }
+.logo-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-light { display: none; }
+  :root:not([data-theme="light"]) .logo-dark { display: block; }
+}
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
+.intro { font-size: 1.12rem; max-width: 60ch; }
+.muted { color: var(--muted); }
+ul.plain, ol.plain { padding-left: 1.25em; display: grid; gap: 8px; max-width: 65ch; }
+ol.plain li::marker { color: var(--accent); font-weight: 600; }
+
+/* The four setup steps at the top, and the matching numbered headings below */
+ol.overview { list-style: none; padding: 0; display: grid; gap: 12px; counter-reset: ov; max-width: 65ch; }
+ol.overview li { counter-increment: ov; display: grid; grid-template-columns: 2rem 1fr; gap: 12px; align-items: start; }
+ol.overview li::before, .step-num {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+}
+ol.overview li::before { content: counter(ov); }
+.step { border-top: 1px solid var(--line); padding-top: 32px; }
+.step h2 { display: flex; align-items: center; gap: 12px; }
+.step-num { flex: none; }
+
+.rules {
+  background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+  border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px;
+}
+.rules h2 { font-size: 1.1rem; }
+.rules ul { padding-left: 1.2em; display: grid; gap: 6px; }
+/* Pop-up guidance sits at the foot of the step where those pop-ups appear */
+.caution {
+  background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+  border-radius: 10px; padding: 16px 20px; display: grid; gap: 10px; margin-top: 6px;
+}
+.caution h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0; }
+.caution ul { padding-left: 1.2em; display: grid; gap: 6px; }
+
+.code {
+  position: relative; background: var(--code-bg); color: var(--code-ink);
+  border-radius: 8px; padding: 14px 92px 14px 16px; min-width: 0;
+}
+.code pre {
+  margin: 0; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.ph { color: var(--placeholder); }
+.copy {
+  position: absolute; top: 10px; right: 10px;
+  font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
+  background: var(--accent); color: var(--code-bg); border: 0; border-radius: 6px;
+  padding: 5px 12px; cursor: pointer;
+}
+.copy:hover { filter: brightness(1.08); }
+.copy:focus-visible { outline: 2px solid var(--placeholder); outline-offset: 2px; }
+.path {
+  font-family: var(--font-mono); font-size: 0.86em; background: var(--accent-soft); color: var(--ink);
+  padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere;
+}
+.aside { border-left: 3px solid var(--line); padding-left: 14px; color: var(--muted); max-width: 65ch; }
+.aside b { color: var(--ink); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 6px; }
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  .code { padding: 44px 14px 14px; }
+  .step { padding-top: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <img class="logo logo-light" src="logo-navy.png" alt="clinicAIOS" width="112" height="56">
+    <img class="logo logo-dark" src="logo-teal.png" alt="clinicAIOS" width="112" height="56">
+    <h1>Create and Edit Clinic Videos with AI</h1>
+    <p class="intro">You can now direct AI to create and edit pro-looking videos for your clinic. All that's needed is a little know-how and one session to set things up on your computer.</p>
+    <p>There are four setup steps:</p>
+    <ol class="overview">
+      <li><span><b>Create a new AI workspace</b>, a folder to work in.</span></li>
+      <li><span><b>Build a design system</b>, so your AI knows your clinic's brand style guide: your logos, colours and fonts, and a selection of clinic photos and videos.</span></li>
+      <li><span><b>Download our video editing package.</b> It's based on HyperFrames (the engine), plus some extra instructions so your AI knows how to cut like a pro.</span></li>
+      <li><span><b>Connect to Kie.ai</b>, a service that lets your AI generate video and music clips, which help your videos feel professional.</span></li>
+    </ol>
+    <p>After that, you can create and edit videos just by chatting with your AI.</p>
+  </header>
+
+  <section aria-labelledby="need">
+    <h2 id="need">What you'll need</h2>
+    <ul class="plain">
+      <li><b>The Claude Desktop app</b> on a Mac or Windows computer. You'll work in its Code tab. (Using ChatGPT? Do the set-up in Codex, OpenAI's coding app. It should work, but we haven't tested it yet.)</li>
+      <li><b>An administrator account</b> on that computer, because setup installs software. If your clinic's IT team looks after it, check with them first.</li>
+      <li><b>About 2 to 5 GB of free space.</b> This depends on what you already have installed on your computer.</li>
+      <li><b>Your clinic's website</b>, which your design system is made from.</li>
+      <li><b>A Kie.ai account with some credits.</b> We cover this in step 4.</li>
+    </ul>
+  </section>
+
+  <section class="rules" aria-labelledby="patients">
+    <h2 id="patients">Patient data: please read this first</h2>
+    <p>Your recordings are edited on your own computer and never uploaded, but your AI still reads their transcripts and checks stills from them. So these rules always apply:</p>
+    <ul>
+      <li>Never put special category patient health data into an AI chat.</li>
+      <li>Never give your AI access to folders or files that hold it.</li>
+      <li>Never connect your AI to systems that hold it.</li>
+      <li>Never have patients appear in your clinic videos: use actors or staff members instead.</li>
+      <li>So the recordings you edit here have no patients, no patient names and no screens from your clinic systems.</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="s1">
+    <h2 id="s1"><span class="step-num">1</span>Create a new workspace folder</h2>
+    <ol class="plain">
+      <li>On your computer, create a new folder called <span class="path">clinic-video-editing</span>.</li>
+      <li>Open the Claude Desktop app and switch to <b>Code</b>.</li>
+      <li>Start a new conversation.</li>
+      <li>Select environment › <b>New environment</b>.</li>
+      <li>Select your newly created <span class="path">clinic-video-editing</span> folder.</li>
+    </ol>
+    <p>This is where all your video editing will happen and where your videos will be stored.</p>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <h2 id="s2"><span class="step-num">2</span>Build your design system</h2>
+    <p>Your design system is your clinic's brand style guide, explained thoroughly for your AI. Once it's in place, your AI can create designs and videos that are professional and consistent with your clinic's look and feel.</p>
+    <p>If you don't have a design system yet, create one from scratch with this prompt, adding your clinic's name and website:</p>
+    <div class="code"><pre>Create a design system artifact in Claude for my clinic, <span class="ph">[clinic name]</span>, from our website, <span class="ph">[web address]</span>.
+
+Include:
+- our logo: the exact files from the site, never redrawn, in every version you can find (colour, white, icon);
+- our colours, with their exact values from the site;
+- our fonts, with the font files if the site has them;
+- a selection of our best photos: premises, team, treatment rooms and equipment;
+- every video on the site, such as the background video in a page's hero. If a video is only embedded from YouTube or Vimeo, give me its link instead of downloading it.
+
+When it's done, tell me anything you couldn't get, and give me the design system's link.</pre><button class="copy" type="button">Copy</button></div>
+    <p>When it's finished, your AI gives you a link to your design system. Keep it handy for step 3.</p>
+    <p><b>Already have a design system?</b> Paste this instead, so it holds your photos and videos too:</p>
+    <div class="code"><pre>Check my design system, <span class="ph">[design system link]</span>, against our website, <span class="ph">[web address]</span>.
+Add anything it's missing: our logo files, colours, fonts, a selection of our best photos (premises, team, treatment rooms and equipment) and every video on the site, such as the background video in a page's hero.
+Leave out anything that shows a patient. Tell me what you added.</pre><button class="copy" type="button">Copy</button></div>
+    <p class="aside"><b>Using ChatGPT (in Codex mode), or can't make a design system?</b> Skip this step. In step 3, your AI can take your colours, fonts, logo, photos and videos from your website instead.</p>
+    <div class="caution" role="note" aria-labelledby="pop2">
+      <h3 id="pop2">What to do with pop-up messages</h3>
+      <ul>
+        <li>On a Mac, if Claude asks to access files in the place your folder is in, such as Documents or Desktop, click <b>Allow</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <h2 id="s3"><span class="step-num">3</span>Download our video editing package</h2>
+    <p>Start a new conversation in the same folder and paste this:</p>
+    <div class="code"><pre>Set up clinic video editing in this folder from https://github.com/clinic-aios/clinic-video-editing</pre><button class="copy" type="button">Copy</button></div>
+    <p>Your AI takes it from there. It checks your computer, installs what's missing, and coaches you through anything that comes up, one step at a time. Plan for 20 to 40 minutes, mostly downloads.</p>
+    <p>Along the way it asks your clinic's name, your design system's link and where you publish your videos, then copies your logo, photos and videos onto your computer. It finishes by making a short test video in your computer's own voice, to prove everything works.</p>
+    <p>If setup stops part-way, for a restart or a break, open the folder again and say:</p>
+    <div class="code"><pre>Continue setup.</pre><button class="copy" type="button">Copy</button></div>
+    <div class="caution" role="note" aria-labelledby="pop3">
+      <h3 id="pop3">What to do with pop-up messages</h3>
+      <p>Your computer will ask for permission a few times during setup. Your AI warns you before each one and says which button to press. In short:</p>
+      <ul>
+        <li>On a Mac, a Terminal window opens once, for your computer's admin password. Type it there (nothing shows as you type) and press Return. Your password never goes into the chat.</li>
+        <li>Click <b>Install</b> if your Mac offers Apple's "command line developer tools", and <b>Yes</b> if Windows asks to allow changes to your device.</li>
+        <li>Click <b>Deny</b> (<b>Cancel</b> on Windows) if node or chrome-headless-shell asks to accept incoming network connections. Your preview still works.</li>
+        <li>Click <b>Don't Allow</b> if your Mac asks to let Claude find devices on local networks. Nothing here uses your printer or other Wi-Fi devices, and your preview still works.</li>
+        <li>Say no to anything else, such as access to your Photos or Contacts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <h2 id="s4"><span class="step-num">4</span>Connect to Kie.ai</h2>
+    <p>Kie.ai is a pay-as-you-go service that makes AI video clips, images and music. You buy credits, and each thing it makes uses some. Your AI always tells you the cost and waits for your yes before it spends any.</p>
+    <p>If your Kie.ai account was ready during step 3, your AI connected it then and you're done. Otherwise:</p>
+    <ol class="plain">
+      <li>Create an account at kie.ai and add some credits.</li>
+      <li>In your video folder, say:
+        <div class="code" style="margin-top:8px"><pre>Set up Kie.</pre><button class="copy" type="button">Copy</button></div>
+      </li>
+      <li>Your AI opens a key file in TextEdit (Mac) or Notepad (Windows). Copy your key from kie.ai/api-key, paste it straight after <span class="path">KIE_API_KEY=</span>, save, close the window and tell your AI "done". It checks your balance to prove it worked.</li>
+    </ol>
+    <p>Your key only ever goes into that file, never into the chat.</p>
+  </section>
+
+  <section class="step" aria-labelledby="use">
+    <h2 id="use">How to make a video</h2>
+    <p>Once you're set up, you have the superpower of creating professional-looking clinic videos just by talking to your AI.</p>
+    <p>You can shoot some new clips on your phone, or stick to the photos and videos already on your website. Either way, a plain-English conversation with your AI can now lead to finished videos you can use in your clinic, for marketing or anything else.</p>
+    <p>To make a new video:</p>
+    <ol class="plain">
+      <li><b>Record.</b> Film yourself talking to camera and put the recording in your <span class="path">clinic-video-editing</span> folder. Can't find the folder? Ask your AI to "open this folder in Finder" (or File Explorer). Or just use the images and clips you already have.</li>
+      <li><b>Ask.</b> Start a new conversation in the folder and say what you want. For example:
+        <div class="code" style="margin-top:8px"><pre>Make a finished 20-second Facebook ad for <span class="ph">[your clinic]</span> about morning heel pain, ready to post.
+- Who it's for: adults aged 35 to 65 near <span class="ph">[your town]</span> who've had heel pain for months: walkers, runners and people on their feet all day.
+- The message: those first steps out of bed shouldn't hurt. Pain has a reason, and we'll help find out why. Options include <span class="ph">[the treatments you offer, e.g. shockwave and laser therapy]</span>.
+- Call to action: Request a Call Back.
+- When it runs: January to March.
+
+Use our design system's photos, and Kie for the close-ups of feet. Show me the plan first, then build it.</pre><button class="copy" type="button">Copy</button></div>
+        <p style="margin-top:8px">Fill in the brackets, and change the angle, the call to action and the dates for your own campaign. Recorded yourself? Add a line naming the recording. Want a change kept for future videos? Say "remember that for next time", and your AI saves it to your clinic's settings in <span class="path">my-clinic.md</span>.</p>
+      </li>
+      <li><b>Approve.</b> If you've recorded yourself, your AI transcribes the recording on your computer and cuts the pauses. It shows you every slip it wants to cut, and removes only the ones you approve. Then it shows a scene-by-scene plan: what's on screen, the words spoken, and anything it wants to generate, with the cost. Reply "go", or ask for changes.</li>
+      <li><b>Preview.</b> Before the final render, it shows you a preview to watch. Ask for changes until it feels right, and it renders the finished video.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="update">
+    <h2 id="update">Keeping it up to date</h2>
+    <p>When there's an update, your AI mentions it at the start of your next video. When you're between videos, say:</p>
+    <div class="code"><pre>Update my video editing setup.</pre><button class="copy" type="button">Copy</button></div>
+    <p class="muted">Your settings, media and videos are never touched.</p>
+  </section>
+
+  <section aria-labelledby="help">
+    <h2 id="help">If something goes wrong</h2>
+    <p>Tell your AI what happened, or paste the error. It has the setup guide and can see your computer, so it's your help desk. The package is free and open source, and comes as it is, without a support service.</p>
+  </section>
+
+  <section aria-labelledby="inside">
+    <h2 id="inside">What's in the package</h2>
+    <ul class="plain">
+      <li><b>Your clinic rules</b>, which keep your videos calm and on-brand, and keep patient data out.</li>
+      <li><b>HyperFrames</b>, HeyGen's free, open-source video engine. It makes the graphics and captions and renders the finished video.</li>
+      <li><b>Parakeet</b>, a speech model that transcribes your recordings on your computer, keeping every stumble so it can be cut.</li>
+      <li><b>Nate Herk's cut-silences and cut-mistakes</b>, which trim the pauses and find the slips.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Prefer paper? <a href="clinic-video-handout.pdf">Download the printable PDF</a>.</p>
+    <p>It's all on GitHub: <a href="https://github.com/clinic-aios/clinic-video-editing">clinic-aios/clinic-video-editing</a>. MIT licence; HyperFrames is Apache 2.0 and Nate Herk's tools are MIT.</p>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = btn.parentElement.querySelector('pre');
+    var text = pre.textContent;
+    function done(label) {
+      btn.textContent = label;
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    }
+    function selectFallback() {
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      done('Press Ctrl/Cmd+C');
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, selectFallback);
+    } catch (e) { selectFallback(); }
+  });
+});
+</script>
+
+</body></html>
